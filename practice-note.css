@@ -32,3 +32,9 @@
 #pn-number{width:min(8rem,100%);padding:.55rem;min-height:44px;border:1px solid #7f9fb7;border-radius:8px;font-size:16px}
 #pn-number:focus-visible{outline:3px solid #9a4900;outline-offset:2px}
 
+#pn-advice{margin-top:.65rem}
+#pn-advice h3,#pn-advice h4{margin:.25rem 0}
+#pn-advice .pn-advice-card{border-top:1px solid var(--pn-line);margin-top:.55rem;padding-top:.55rem}
+#pn-advice .pn-advice-warning{color:#81390c;font-weight:700}
+#pn-advice .pn-advice-body{margin-top:.5rem;white-space:pre-wrap;overflow-wrap:anywhere}
+
