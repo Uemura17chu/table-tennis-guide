@@ -115,7 +115,8 @@
     idForm.hidden=true;
     get('pn-idbar').hidden=false;
     get('pn-layout').hidden=false;
-    get('pn-active-number').textContent='出席番号：'+n;
+    get('pn-active-number').textContent=n==='device'?'この端末のノート（番号なし）':'出席番号：'+n;
+    get('pn-change').textContent=n==='device'?'番号を使う（任意）':'番号の設定を変える';
     select(today()<start?start:today());
     updateAdvice();
   }
@@ -144,9 +145,11 @@
     openNote(n);
     line.focus();
   });
-  get('pn-change').addEventListener('click',()=>{
-    try{localStorage.removeItem(idKey);}catch(_){showNumber(true);idStatus.textContent='このブラウザで番号の記録を解除できませんでした。';return;}
-    showNumber(true);
+  get('pn-change').addEventListener('click',()=>showNumber(true));
+  get('pn-no-number').addEventListener('click',()=>{
+    try{localStorage.removeItem(idKey);}catch(_){}
+    openNote('device');
+    line.focus();
   });
   // Add verified entries only. Give a revised article a new ID to ask students to open it again.
   const advice = [{"id":"2026-12-19-team","title":"12月19日　今日の指導まとめ","summary":"サーブの次の一球まで意識しよう。学年別の練習ポイントも確認してください。","paragraphs":["【全体へ】\nサーブが強くても、次の下回転に対応できなければ、サーブだけに頼る戦いになります。サーブの後の一球まで意識しましょう。\n団体戦で「あの選手なら勝てる」と頼られる選手に、6人全員がなってほしいです。そのために必要な技術を練習に取り入れていきます。一つひとつ意識して取り組みましょう。","【2年男子】\nドライブとブロックを10本連続で。成功率6割を目安にしましょう。","【1年生】\n先輩に声をかけて、打ってもらいましょう。気を使いすぎなくて大丈夫。「今日は1年生としか打たなかった」で終わらせないようにしましょう。","【2年女子】\n球の切れ味を意識しましょう。打つ練習を毎回取り入れて、習慣にしましょう。普段からやっておくと、本番でも迷わず打てます。"]}]; // {id:'2026-12-19-a', title:'題名', summary:'短い紹介', paragraphs:['本文']}
@@ -201,7 +204,7 @@
   };
   let savedId='';
   try{savedId=localStorage.getItem(idKey);}catch(_){}
-  if(validNumber(savedId))openNote(savedId);else showNumber();
+  openNote(validNumber(savedId)?savedId:'device');
   root.hidden=false;
 })();
 
