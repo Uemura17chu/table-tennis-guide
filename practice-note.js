@@ -183,7 +183,21 @@
       control.type='button'; control.setAttribute('aria-expanded',String(expanded));control.setAttribute('aria-controls',id);
       control.setAttribute('aria-label',(expanded?'閉じる：':'さらに読む：')+a.title);
       item.append(part('h4','',a.title),part('p','',a.summary),control,article);
-      for(const paragraph of a.paragraphs)article.append(part('p','',paragraph));
+      const sections = ['全体へ','2年男子','1年生','2年女子'];
+      const icons = ["<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><circle cx=\"20\" cy=\"20\" r=\"14\" fill=\"#fff\" stroke=\"#e8003d\" stroke-width=\"4\"/><circle cx=\"20\" cy=\"20\" r=\"7\" fill=\"none\" stroke=\"#e8003d\" stroke-width=\"4\"/><circle cx=\"20\" cy=\"20\" r=\"2.5\" fill=\"#e8003d\"/></svg>", "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M6 28 Q20 4 34 14\" stroke=\"#0066ff\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M28 9 l7 5 -8 3\" fill=\"#0066ff\"/><circle cx=\"8\" cy=\"30\" r=\"4\" fill=\"#ffe600\" stroke=\"#0066ff\" stroke-width=\"2\"/></svg>", "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><circle cx=\"13\" cy=\"13\" r=\"6\" fill=\"#00b83f\"/><circle cx=\"27\" cy=\"13\" r=\"6\" fill=\"#00b83f\"/><path d=\"M4 34 q9 -14 18 0\" fill=\"#00b83f\"/><path d=\"M18 34 q9 -14 18 0\" fill=\"#00b83f\"/></svg>", "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M22 3 L9 23 h9 l-4 14 L31 15 h-9 z\" fill=\"#ffe600\" stroke=\"#d600b8\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/></svg>"];
+      for (const paragraph of a.paragraphs) {
+        if (a.id !== '2026-12-19-team') { article.append(part('p','',paragraph)); continue; }
+        const lines = paragraph.split('\n');
+        const label = lines.shift().replace(/^【|】$/g,'');
+        const idx = sections.indexOf(label);
+        if (idx < 0) { article.append(part('p','',paragraph)); continue; }
+        const card = part('section','pn-vivid-section pn-vivid-'+idx,'');
+        const heading = part('h5','',label);
+        heading.insertAdjacentHTML('afterbegin',icons[idx]); // static inline illustrations only
+        card.append(heading);
+        for (const line of lines) card.append(part('p','',line));
+        article.append(card);
+      }
       control.addEventListener('click',()=>{
         let failed=false;
         if(expanded)openedCards.delete(a.id);
