@@ -3,6 +3,23 @@
   const get = id => document.getElementById(id);
   const root = get('practice-note');
   if (!root) return;
+  const standalone = navigator.standalone === true ||
+      (typeof window.matchMedia==='function' && window.matchMedia('(display-mode: standalone)').matches);
+  if(!standalone){
+    const help=get('pn-install'),button=get('pn-install-button');
+    let install;
+    help.hidden=false;
+    root.hidden=false;
+    window.addEventListener('beforeinstallprompt', event=>{
+      event.preventDefault();install=event;button.hidden=false;
+    });
+    button.addEventListener('click',async()=>{
+      if(!install)return;
+      const prompt=install;install=null;button.hidden=true;
+      try{await prompt.prompt();}catch(_){}
+    });
+    return;
+  }
   const prefix='table-tennis-practice-notes-v1:', idKey=prefix+'active', start='2026-12-19';
   const idForm=get('pn-number-form'), idField=get('pn-number'), idStatus=get('pn-number-status');
   const validNumber = n => typeof n==='string' && /^[0-9]{4}$/.test(n);

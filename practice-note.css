@@ -38,3 +38,8 @@
 #pn-advice .pn-advice-warning{color:#81390c;font-weight:700}
 #pn-advice .pn-advice-body{margin-top:.5rem;white-space:pre-wrap;overflow-wrap:anywhere}
 
+#pn-install{margin-top:.65rem}
+#pn-install h3{margin:.25rem 0}
+#pn-install ol{padding-left:1.35rem;margin:.5rem 0}
+#pn-install li{margin:.4rem 0}
+
