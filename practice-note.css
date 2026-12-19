@@ -59,3 +59,10 @@
 .pn-vivid-1{--ad-accent:#1357cf;--ad-bg:#eef5ff}
 .pn-vivid-2{--ad-accent:#007c3b;--ad-bg:#e8fff0}
 .pn-vivid-3{--ad-accent:#a20083;--ad-bg:#fff1fa}
+
+/* A recorded date stays red when selected or when it is today. */
+#practice-note .pn-day[aria-label$="、記録あり"]{background:#b31334;color:#fff;border-color:#850920;font-weight:750}
+#practice-note .pn-day[aria-label$="、記録あり"][aria-pressed=true]{background:#840821;box-shadow:inset 0 0 0 2px #fff}
+#practice-note .pn-day[aria-label$="、記録あり"][aria-current=date]{outline:2px solid #850920;outline-offset:1px}
+#practice-note .pn-day[aria-label$="、記録あり"] .pn-dot{color:#fff}
+#practice-note .pn-recorded-legend{color:#9c0e2a;font-weight:700}
