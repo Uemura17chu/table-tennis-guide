@@ -66,6 +66,7 @@
     try { entries=read(); } catch (_) {}
     const saved=note(d);
     get('pn-date').textContent=dateLabel(d)+(d===today()?'（今日）':'');
+    get('pn-input-date').textContent=get('pn-date').textContent;
     get('pn-saved').textContent=saved||'まだ記録はありません。';
     get('pn-form').hidden=!valid(d);
     line.value=saved;
@@ -92,7 +93,7 @@
     event.preventDefault();
     if(!number||!valid(selected)) return;
     const value=line.value.trim();
-    if(!value){line.setCustomValidity('学んだことを一言書いてください。');line.reportValidity();return;}
+    if(!value){line.setCustomValidity('');announce('感想は任意です。書かなくても動画を見られます。');return;}
     if(value.length>160){announce('160文字以内で書いてください。',true);return;}
     try{
       const next=read();
@@ -116,6 +117,7 @@
     idForm.hidden=true;
     get('pn-idbar').hidden=false;
     get('pn-layout').hidden=false;
+    get('pn-reflection').hidden=false;
     get('pn-active-number').textContent='出席番号：'+n;
     select(today()<start?start:today());
     updateAdvice();
@@ -125,6 +127,7 @@
     idForm.hidden=false;
     get('pn-idbar').hidden=true;
     get('pn-layout').hidden=true;
+    get('pn-reflection').hidden=true;
     idField.value='';
     idStatus.textContent='';
     updateAdvice();
@@ -143,7 +146,7 @@
       idStatus.textContent='このブラウザでは保存できません。ブラウザの設定を確認してください。';return;
     }
     openNote(n);
-    line.focus();
+    days.querySelector('[aria-pressed="true"]')?.focus();
   });
   get('pn-change').addEventListener('click',()=>{
     try{localStorage.removeItem(idKey);}catch(_){showNumber(true);idStatus.textContent='このブラウザで番号の記録を解除できませんでした。';return;}
