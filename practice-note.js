@@ -161,58 +161,23 @@
     const opened=readAdvice();
     return advice.filter(a=>!opened.has(a.id)).length;
   };
-  let openedCards=new Set();
-  let adviceNumber='';
+  // The verified general advice is visible at the top; the read flag remains local and per registered number.
   updateAdvice=()=>{
-    if(adviceNumber!==number){openedCards=new Set();adviceNumber=number;}
     const panel=get('pn-advice');
     if(!panel)return;
     panel.hidden=!number||advice.length===0;
     if(panel.hidden)return;
-    const done=readAdvice(), count=unreadAdvice();
-    const message=get('pn-advice-status');
+    const count=unreadAdvice(), message=get('pn-advice-status'), control=get('pn-advice-read');
     message.className=count?'pn-advice-warning':'';
-    message.textContent=count?'未読が'+count+'件あります。「さらに読む」で確認してください。':'すべて確認済みです。';
-    const cards=advice.map((a,i)=>{
-      const expanded=openedCards.has(a.id), item=part('article','pn-advice-card','');
-      const control=part('button','pn-today',expanded?'閉じる':'さらに読む'+(done.has(a.id)?'（確認済み）':''));
-      const id='pn-advice-body-'+i, article=part('div','pn-advice-body','');
-      article.id=id; article.hidden=!expanded;
-      control.type='button'; control.setAttribute('aria-expanded',String(expanded));control.setAttribute('aria-controls',id);
-      control.setAttribute('aria-label',(expanded?'閉じる：':'さらに読む：')+a.title);
-      item.append(part('h4','',a.title),part('p','',a.summary),control,article);
-      const sections = ['全体へ','2年男子','1年生','2年女子'];
-      const icons = ["<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><circle cx=\"20\" cy=\"20\" r=\"14\" fill=\"#fff\" stroke=\"#e8003d\" stroke-width=\"4\"/><circle cx=\"20\" cy=\"20\" r=\"7\" fill=\"none\" stroke=\"#e8003d\" stroke-width=\"4\"/><circle cx=\"20\" cy=\"20\" r=\"2.5\" fill=\"#e8003d\"/></svg>", "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M6 28 Q20 4 34 14\" stroke=\"#0066ff\" stroke-width=\"5\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M28 9 l7 5 -8 3\" fill=\"#0066ff\"/><circle cx=\"8\" cy=\"30\" r=\"4\" fill=\"#ffe600\" stroke=\"#0066ff\" stroke-width=\"2\"/></svg>", "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><circle cx=\"13\" cy=\"13\" r=\"6\" fill=\"#00b83f\"/><circle cx=\"27\" cy=\"13\" r=\"6\" fill=\"#00b83f\"/><path d=\"M4 34 q9 -14 18 0\" fill=\"#00b83f\"/><path d=\"M18 34 q9 -14 18 0\" fill=\"#00b83f\"/></svg>", "<svg viewBox=\"0 0 40 40\" aria-hidden=\"true\"><path d=\"M22 3 L9 23 h9 l-4 14 L31 15 h-9 z\" fill=\"#ffe600\" stroke=\"#d600b8\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/></svg>"];
-      for (const paragraph of a.paragraphs) {
-        if (a.id !== '2026-12-19-team') { article.append(part('p','',paragraph)); continue; }
-        const lines = paragraph.split('\n');
-        const label = lines.shift().replace(/^【|】$/g,'');
-        const idx = sections.indexOf(label);
-        if (idx < 0) { article.append(part('p','',paragraph)); continue; }
-        const card = part('section','pn-vivid-section pn-vivid-'+idx,'');
-        const heading = part('h5','',label);
-        heading.insertAdjacentHTML('afterbegin',icons[idx]); // static inline illustrations only
-        card.append(heading);
-        for (const line of lines) card.append(part('p','',line));
-        article.append(card);
-      }
-      control.addEventListener('click',()=>{
-        let failed=false;
-        if(expanded)openedCards.delete(a.id);
-        else {
-          openedCards.add(a.id);
-          const updated=readAdvice();
-          updated.add(a.id);
-          try{localStorage.setItem(prefix+'advice:'+number,JSON.stringify([...updated]));}
-          catch(_){failed=true;}
-        }
-        updateAdvice();
-        get(id)?.previousElementSibling?.focus();
-        if(failed){message.textContent='本文は読めますが、確認済みの記録を保存できませんでした。';}
-      });
-      return item;
-    });
-    get('pn-advice-list').replaceChildren(...cards);
+    message.textContent=count?'上のアドバイスを読んだら「確認した」を押してください。':'すべて確認済みです。';
+    control.disabled=count===0;
+    control.onclick=()=>{
+      if(!number)return;
+      const updated=readAdvice();
+      advice.forEach(a=>updated.add(a.id));
+      try{localStorage.setItem(prefix+'advice:'+number,JSON.stringify([...updated]));updateAdvice();}
+      catch(_){message.textContent='本文は読めますが、確認済みの記録を保存できませんでした。';}
+    };
   };
   let savedId='';
   try{savedId=localStorage.getItem(idKey);}catch(_){}
