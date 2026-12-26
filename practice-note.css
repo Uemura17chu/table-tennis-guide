@@ -61,8 +61,16 @@
 .pn-vivid-3{--ad-accent:#a20083;--ad-bg:#fff1fa}
 
 /* A recorded date stays red when selected or when it is today. */
-#practice-note .pn-day[aria-label$="、記録あり"]{background:#b31334;color:#fff;border-color:#850920;font-weight:750}
-#practice-note .pn-day[aria-label$="、記録あり"][aria-pressed=true]{background:#840821;box-shadow:inset 0 0 0 2px #fff}
-#practice-note .pn-day[aria-label$="、記録あり"][aria-current=date]{outline:2px solid #850920;outline-offset:1px}
-#practice-note .pn-day[aria-label$="、記録あり"] .pn-dot{color:#fff}
 #practice-note .pn-recorded-legend{color:#9c0e2a;font-weight:700}
+
+/* 12/26: instruction stars and view-only colors override previous note-only red. */
+.sdk-panel[hidden]{display:none!important}
+#practice-note .pn-day[data-view="1"]{background:#FF9AAA;color:#111;border-color:#FF9AAA}
+#practice-note .pn-day[data-view="2"]{background:#FF2D55;color:#fff;border-color:#FF2D55}
+#practice-note .pn-day[data-view="3"]{background:#E0002B;color:#fff;border-color:#E0002B}
+#practice-note .pn-day[data-view]:not([data-view="0"])[aria-pressed=true]{outline:3px solid #163e63;outline-offset:1px;box-shadow:inset 0 0 0 2px white}
+#practice-note .pn-star{color:#f8cc00;text-shadow:0 1px 1px #553600;font-size:.8rem;line-height:1;font-weight:900}
+#practice-note .pn-day[data-note="1"] .pn-dot{color:#007146;text-shadow:0 0 2px white}
+#practice-note .pn-day[data-view="2"] .pn-dot,#practice-note .pn-day[data-view="3"] .pn-dot{color:white}
+#practice-note .pn-recorded-legend{color:#173758;line-height:2.2}
+.pn-v1,.pn-v2,.pn-v3{border-radius:5px;padding:2px 4px;white-space:nowrap}.pn-v1{background:#FF9AAA;color:#111}.pn-v2{background:#FF2D55;color:#fff}.pn-v3{background:#E0002B;color:#fff}
